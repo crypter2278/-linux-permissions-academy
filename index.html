@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#070b12">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crypter2278.github.io/-linux-permissions-academy/">
-<meta property="og:title" content="You can't read this file. Can you delete it?">
+<meta property="og:title" content="Linux Access Lab: Can you delete this file?">
 <meta property="og:description" content="Free, playable Linux permissions lessons. Predict what a command will do, then watch it run. No sign-up.">
 <meta property="og:image" content="https://crypter2278.github.io/-linux-permissions-academy/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6b545'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%231a1204'%3E%3E_%3C/text%3E%3C/svg%3E">
-<title>Learn Linux Permissions · Permissions Academy</title>
+<title>Learn Linux Permissions · Linux Access Lab</title>
 <style>/* ==========================================================================
    Permissions Academy v6.0 — interface styles
    ========================================================================== */
@@ -1450,7 +1450,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><span>&gt;_</span></div>
         <div class="brand-copy">
-          <div class="brand-name">Permissions Academy</div>
+          <div class="brand-name">Linux Access Lab</div>
           <div class="brand-sub">Linux security lab · v7.0</div>
         </div>
       </div>
@@ -1525,7 +1525,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
         <div class="crumbs" aria-label="Breadcrumb">
-          <span class="crumb-root">Academy</span>
+          <span class="crumb-root">Linux Access Lab</span>
           <svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
           <span class="crumb-current" id="crumbCurrent">Dashboard</span>
         </div>
@@ -1588,7 +1588,7 @@ const FULL_OUTLINE = {"totals":{"lessons":11,"missions":10,"scenarios":5,"guides
 // ============================================================================
 
 const PRODUCT = {
-  name: 'Permissions Academy',
+  name: 'Linux Access Lab',
 
   // Shown on the "Full course" page of the free edition.
   price: '$19',
@@ -6938,7 +6938,7 @@ function showPage(pageId) {
   syncShell();
   syncRoute(pageId);
   const title = pageId === 'dashboard' ? 'Learn Linux Permissions' : PAGE_TITLES[pageId];
-  document.title = title ? `${title} · Permissions Academy` : 'Permissions Academy';
+  document.title = title ? `${title} · ${PRODUCT.name}` : PRODUCT.name;
   window.scrollTo(0, 0);
 }
 
