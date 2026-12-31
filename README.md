@@ -1,4 +1,4 @@
-# Permissions Academy: free edition
+# Linux Access Lab: free edition
 
 **[Play it in your browser](https://crypter2278.github.io/-linux-permissions-academy/)**. No sign-up, no tracking.
 
