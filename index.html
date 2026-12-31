@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#070b12">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crypter2278.github.io/-linux-permissions-academy/">
-<meta property="og:title" content="Linux Access Lab: Can you delete this file?">
+<meta property="og:title" content="RWX Lab: Can you delete this file?">
 <meta property="og:description" content="Free, playable Linux permissions lessons. Predict what a command will do, then watch it run. No sign-up.">
 <meta property="og:image" content="https://crypter2278.github.io/-linux-permissions-academy/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6b545'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%231a1204'%3E%3E_%3C/text%3E%3C/svg%3E">
-<title>Learn Linux Permissions · Linux Access Lab</title>
+<title>Learn Linux Permissions · RWX Lab</title>
 <style>/* ==========================================================================
-   Permissions Academy v6.0 — interface styles
+   RWX Lab — interface styles
    ========================================================================== */
 
 :root {
@@ -1433,6 +1433,13 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
   .opener-top, .opener-grid { grid-template-columns: minmax(0, 1fr); }
   .experiment-result .btn + .btn { margin: 8px 0 0; }
 }
+
+/* ---------- Licence and credits ---------- */
+.legal-list { display: grid; gap: 7px; margin: 0 0 20px; padding-left: 20px; max-width: 70ch; font-size: 0.95rem; line-height: 1.6; color: var(--ink-2); }
+.legal h2 { margin-top: 24px; }
+.legal details { margin-top: 10px; }
+.legal summary { cursor: pointer; font-weight: 600; }
+.legal pre { margin: 10px 0 0; padding: 14px; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--ink-2); background: #05080e; border: 1px solid var(--line); border-radius: 11px; }
 </style>
 </head>
 <body>
@@ -1492,8 +1499,8 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><span>&gt;_</span></div>
         <div class="brand-copy">
-          <div class="brand-name">Linux Access Lab</div>
-          <div class="brand-sub">Linux security lab · v7.0</div>
+          <div class="brand-name">RWX Lab</div>
+          <div class="brand-sub">Linux permissions · v7.1</div>
         </div>
       </div>
       <button type="button" class="icon-btn sidebar-close" data-action="close-sidebar" aria-label="Close navigation">
@@ -1567,7 +1574,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
         <div class="crumbs" aria-label="Breadcrumb">
-          <span class="crumb-root">Linux Access Lab</span>
+          <span class="crumb-root">RWX Lab</span>
           <svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
           <span class="crumb-current" id="crumbCurrent">Dashboard</span>
         </div>
@@ -1591,6 +1598,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
       <div id="page-quiz-results" class="page hidden"></div>
       <div id="page-achievements" class="page hidden"></div>
       <div id="page-drill" class="page hidden"></div>
+      <div id="page-legal" class="page hidden"></div>
       <div id="page-upgrade" class="page hidden"></div>
       <div id="page-puzzle" class="page hidden"></div>
       <div id="page-labs" class="page hidden"></div>
@@ -1631,7 +1639,9 @@ const FULL_OUTLINE = {"totals":{"lessons":11,"missions":10,"scenarios":5,"guides
 // ============================================================================
 
 const PRODUCT = {
-  name: 'Linux Access Lab',
+  // No "Linux" in the name: it is a trademark, and a product name that contains it
+  // needs a sublicense. Saying that the course is about Linux is fine.
+  name: 'RWX Lab',
 
   // Shown on the "Full course" page of the free edition.
   price: '$19',
@@ -1668,7 +1678,7 @@ const UPSELL = { count: () => 0, lessons: () => '', tier: () => '', cards: () =>
 
 
 // ============================================================================
-// Permissions Academy — content and configuration
+// RWX Lab — content and configuration
 // ============================================================================
 
 const CONFIG = {
@@ -4423,9 +4433,94 @@ function followLine(lead = 'Not ready to buy?') {
 function contactLines() {
   return [
     PRODUCT.supportEmail && `<p>Questions, or a problem with your purchase? Write to <a class="inline-link" href="mailto:${esc(PRODUCT.supportEmail)}">${esc(PRODUCT.supportEmail)}</a>.</p>`,
-    PRODUCT.issuesUrl && `<p>Found a mistake? ${outLink(PRODUCT.issuesUrl, 'Report it on GitHub')}. Reports are public, so leave out personal and order details.</p>`
+    PRODUCT.issuesUrl && `<p>Found a mistake? ${outLink(PRODUCT.issuesUrl, 'Report it on GitHub')}. Reports are public, so leave out personal and order details.</p>`,
+    `<p><button type="button" class="link-button" data-action="nav" data-page="legal">License and credits</button></p>`
   ].filter(Boolean).join('');
 }
+
+
+// ============================================================================
+// License and credits: what people may do with this file, whose marks it
+// mentions, and the notices that the reused icons require in every copy.
+// ============================================================================
+
+const COPYRIGHT = 'Copyright (c) 2026 crypter2278. All rights reserved.';
+
+const LICENSE_TERMS = EDITION === 'free' ? {
+  may: ['Use the free edition to learn, on any of your devices.', 'Keep a copy of the file for your own offline use.', 'Share a link to the free edition, or a puzzle from it, with anyone.'],
+  not: ['Copy, change, republish, or sell the free edition or its lessons without written permission.', 'Sublicense it, or pass it off as your own.']
+} : {
+  may: ['Use the course for your own learning, at home or at work, on all of your devices.', 'Keep backup copies for yourself.', 'Print and share your certificate.', 'Use the commands and ideas you learn in any project.'],
+  not: ['Share, upload, resell, or rent the file or its lessons.', 'Sublicense or transfer it to someone else, or pass it off as your own.', 'Use one copy to teach a class or a team. Each learner needs their own copy.']
+};
+
+const TRADEMARKS = [
+  'Linux is the registered trademark of Linus Torvalds in the U.S. and other countries.',
+  'Ubuntu is a trademark of Canonical Ltd. Docker is a trademark of Docker, Inc. WireGuard is a registered trademark of Jason A. Donenfeld. GitHub, Gumroad, and all other names belong to their owners.',
+  `${PRODUCT.name} is an independent course. None of these owners made, sponsored, or approved it. Their names are used only to say what the lessons are about.`
+];
+
+const ICON_NOTICES = [
+  ['Feather', `The MIT License (MIT)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`],
+  ['Lucide', `ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.`]
+];
+
+EXTRA_PAGES.legal = {
+  title: 'License and credits',
+  render() {
+    const list = items => `<ul class="legal-list">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    return `
+      <div class="page-anim">
+        ${pageHead('About', 'License and credits', EDITION === 'free' ? 'The free edition is free to use for learning. It is not open source.' : 'Your purchase is a license for one person.')}
+        <section class="panel reading legal">
+          <p>${esc(COPYRIGHT)}</p>
+          <h2>You may</h2>${list(LICENSE_TERMS.may)}
+          <h2>You may not</h2>${list(LICENSE_TERMS.not)}
+          <p>These terms do not limit rights that the law gives you, such as fair use. Some parts, listed under Icons, belong to others and keep their own licenses.</p>
+          <h2>No warranty</h2>
+          <p>The terminal is a simulation, and the lessons are teaching material. Test commands somewhere safe before you use them on a real server.</p>
+          <h2>Names and trademarks</h2>${TRADEMARKS.map(t => `<p>${esc(t)}</p>`).join('')}
+          <h2>Icons</h2>
+          <p>Some icons come from, or are based on, two open-source sets. Their licenses allow this and ask for these notices.</p>
+          ${ICON_NOTICES.map(([name, text]) => `<details><summary>${esc(name)} license</summary><pre>${esc(text)}</pre></details>`).join('')}
+        </section>
+      </div>`;
+  }
+};
 
 
 // ============================================================================
@@ -6418,6 +6513,7 @@ EXTRA_PAGES.upgrade = {
           <ul>
             <li>${icon('check')}One HTML file that you download and keep</li>
             <li>${icon('check')}Works offline, with no account and no tracking</li>
+            <li>${icon('check')}A license for one person, on all of your devices</li>
             <li>${icon('check')}Your progress from the free edition comes with you: export a backup here, import it there</li>
             ${PRODUCT.refundDays ? `<li>${icon('check')}${PRODUCT.refundDays}-day refund if it isn't right for you</li>` : ''}
           </ul>
@@ -6591,7 +6687,7 @@ EXTRA_PAGES.puzzle = {
 
 
 // ============================================================================
-// Permissions Academy — state, routing, quiz engine, persistence, and events
+// RWX Lab — state, routing, quiz engine, persistence, and events
 // ============================================================================
 
 // Drop badges that this edition has no content for.
@@ -8040,7 +8136,7 @@ function exportProgress() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `permissions-academy-backup-${todayKey()}.json`;
+  a.download = `rwx-lab-backup-${todayKey()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

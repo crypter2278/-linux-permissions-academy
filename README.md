@@ -1,4 +1,4 @@
-# Linux Access Lab: free edition
+# RWX Lab: free edition
 
 **[Play it in your browser](https://crypter2278.github.io/-linux-permissions-academy/)**. No sign-up, no tracking.
 
@@ -24,4 +24,6 @@ The [full course](https://crypter8.gumroad.com/l/Fwybud) has 11 lessons, 10 miss
 
 [Open an issue](https://github.com/crypter2278/-linux-permissions-academy/issues) and say what you typed, what you saw, and what you expected. The terminal is a simulation. It does not model SELinux, AppArmor, capabilities, or mount options.
 
-The free edition is free to use for learning. It is not open source.
+The free edition is free to use for learning. It is not open source. See [LICENSE](LICENSE).
+
+Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. RWX Lab is an independent course.
