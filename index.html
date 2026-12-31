@@ -1392,6 +1392,47 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
   body:has(#certificate) #certificate { position: fixed; inset: 0; max-width: none; margin: auto; height: max-content; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   @page { size: landscape; margin: 14mm; }
 }
+
+/* ---------- The opening puzzle, sharing, and what comes next ---------- */
+.opener { padding: 34px 36px; margin-bottom: 22px; }
+.opener-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 26px 44px; align-items: center; }
+.opener .hero-title { font-size: clamp(1.88rem, 2.75vw, 2.5rem); text-wrap: balance; }
+.opener .hero-title .hero-accent { display: block; }
+.opener-skip { margin: 20px 0 0; font-size: 0.86rem; color: var(--muted); }
+.link-button { padding: 4px 0; font: inherit; color: var(--amber-bright); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.opener-result:focus { outline: none; }
+.opener-result > strong { font-size: 1.15rem; }
+.opener-lab { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+.opener-lab h2 { font-size: 1.15rem; margin-bottom: 4px; }
+.opener-lab h3 { font-size: 0.95rem; }
+.opener-lab p { max-width: 60ch; font-size: 0.88rem; line-height: 1.6; color: var(--ink-2); }
+.opener-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px 44px; margin-top: 18px; }
+.opener-grid p + h3 { margin-top: 20px; }
+.mode-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 460px; margin: 9px 0; font-family: var(--font-mono); font-size: 1.15rem; }
+.mode-row > * { display: grid; place-items: center; min-width: 0; height: 46px; padding: 0; color: var(--muted); }
+.mode-bit { font: inherit; font-weight: 700; color: var(--ink); background: rgba(148, 163, 184, 0.06); border: 2px solid var(--amber); border-radius: 9px; cursor: pointer; touch-action: manipulation; }
+.mode-bit[aria-pressed="true"] { color: #1a1204; background: var(--amber); }
+.opener-answers { display: grid; gap: 16px; align-content: start; margin: 0; }
+.opener-answers dt { display: flex; align-items: center; gap: 12px; font-weight: 650; }
+.opener-answers dt span { display: grid; place-items: center; width: 50px; height: 32px; font-size: 0.85rem; border: 1px solid var(--line-strong); border-radius: 8px; }
+.opener-answers .yes dt span { color: #06230f; background: var(--green); border-color: var(--green); }
+.opener-answers dd { margin: 3px 0 0 62px; font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
+.share-row { margin-top: 14px; }
+.share-row:empty { display: none; }
+.experiment-result .btn + .btn { margin-left: 8px; }
+.next-step { margin-top: 18px; padding: 20px 22px; max-width: 860px; }
+.next-step-label { font-size: 0.8rem; color: var(--muted); }
+.next-step h3 { margin: 3px 0 6px; font-size: 1.02rem; }
+.next-step > p:not(.next-step-label, .follow-line) { max-width: 66ch; margin-bottom: 14px; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); }
+.follow-line { margin-top: 12px; font-size: 0.84rem; color: var(--muted); }
+.lab-done .next-step { padding: 16px 0 0; margin-top: 18px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.help-col p { font-size: 0.88rem; line-height: 1.6; color: var(--ink-2); }
+.help-col p + p { margin-top: 10px; }
+@media (max-width: 860px) {
+  .opener { padding: 24px 19px; }
+  .opener-top, .opener-grid { grid-template-columns: minmax(0, 1fr); }
+  .experiment-result .btn + .btn { margin: 8px 0 0; }
+}
 </style>
 </head>
 <body>
@@ -1440,6 +1481,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
   </defs>
 </svg>
@@ -1550,6 +1592,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
       <div id="page-achievements" class="page hidden"></div>
       <div id="page-drill" class="page hidden"></div>
       <div id="page-upgrade" class="page hidden"></div>
+      <div id="page-puzzle" class="page hidden"></div>
       <div id="page-labs" class="page hidden"></div>
       <div id="page-lab" class="page hidden"></div>
       <div id="page-scenarios" class="page hidden"></div>
@@ -1599,18 +1642,29 @@ const PRODUCT = {
   // empty, the free edition shows the price but no Buy button.
   checkoutUrl: 'https://crypter8.gumroad.com/l/Fwybud',
 
-  // Where buyers can reach you. Shown only when it is set.
+  // How many days buyers have to ask for a refund. 0 shows no promise. Set the
+  // same number on the Gumroad product, because that is the one buyers can claim.
+  refundDays: 30,
+
+  // Where buyers can reach you. Shown only when it is set, to everyone who opens the app.
   supportEmail: '',
+
+  // The public free edition. Shared puzzles open here.
+  siteUrl: 'https://crypter2278.github.io/-linux-permissions-academy/',
+  // Where people can report mistakes in public, and sign up for release emails.
+  issuesUrl: 'https://github.com/crypter2278/-linux-permissions-academy/issues',
+  followUrl: 'https://crypter8.gumroad.com/subscribe',
 
   // true brings back the backend guide, launch guide, online mode, and demo
   // leaderboard. They are for whoever runs the course, not for learners.
   ownerTools: false
 };
 
-// Pages that exist in one edition only register themselves here: { title, render }.
+// Pages that exist in one edition only register themselves here: { title, render },
+// plus open(id) and route() if their address carries an id.
 const EXTRA_PAGES = {};
 // The free edition replaces these with cards for what the full course adds.
-const UPSELL = { count: () => 0, lessons: () => '', tier: () => '', cards: () => '' };
+const UPSELL = { count: () => 0, lessons: () => '', tier: () => '', cards: () => '', after: () => '', welcome: () => '' };
 
 
 // ============================================================================
@@ -4299,6 +4353,16 @@ const DRILL_LEVELS = [
   }
 ];
 
+// The puzzles every edition has. The paid files add theirs after this line runs.
+const FREE_PUZZLES = { drills: DRILL_LEVELS.map(l => l.id), experiments: Object.values(DEPTH).flatMap(d => d.experiments.map(e => e.id)) };
+
+// The same number always builds the same machine, so a puzzle can be sent to someone.
+const newDrillSeed = () => 1 + Math.floor(Math.random() * 999999999);
+function seededRand(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
 function makeDrill(levelId, rand = Math.random) {
   const level = DRILL_LEVELS.find(l => l.id === levelId);
   const reachable = level.outcomes || (typeof level.options === 'function' ? ['allow', '0', '1', 'file'] : level.options.map(o => o[0]));
@@ -4323,6 +4387,44 @@ function makeDrill(levelId, rand = Math.random) {
 
 function drillText(q) {
   return q.transcript.map(t => [`$ ${t.cmd}`, ...t.lines].join('\n').trimEnd()).join('\n');
+}
+
+
+// ============================================================================
+// Links that lead out of the app: sending a puzzle to a friend, getting help,
+// and hearing about new releases. Nothing here runs until someone presses it.
+// ============================================================================
+
+// Every link opens the public free edition, so only puzzles that exist there can be shared.
+const puzzleUrl = route => `${PRODUCT.siteUrl}#/${route}`;
+
+function shareButton(route, question) {
+  return PRODUCT.siteUrl ? `<button type="button" class="btn btn-secondary btn-sm" data-action="share-puzzle" data-route="${esc(route)}" data-question="${esc(question.replace(/`/g, ''))}">${icon('share')}Send this puzzle to a friend</button>` : '';
+}
+const shareDrill = session => FREE_PUZZLES.drills.includes(session.levelId) ? shareButton(`drill/${session.levelId}/${session.seed}`, session.q.question) : '';
+const shareExperiment = ex => FREE_PUZZLES.experiments.includes(ex.id) ? shareButton(`puzzle/${ex.id}`, ex.ask) : '';
+
+// Phones get the system share sheet. Everything else copies the message.
+async function sharePuzzle(route, question) {
+  const url = puzzleUrl(route);
+  const text = `Linux puzzle: ${question}`;
+  if (typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: PRODUCT.name, text, url }); return; } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  copyText(`${text}\n${url}`, 'The puzzle and its link are ready to paste. The answer is not included.');
+}
+
+const outLink = (href, text) => `<a class="inline-link" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+function followLine(lead = 'Not ready to buy?') {
+  return PRODUCT.followUrl ? `<p class="follow-line">${esc(lead)} ${outLink(PRODUCT.followUrl, 'Get an email about new releases')}.</p>` : '';
+}
+
+function contactLines() {
+  return [
+    PRODUCT.supportEmail && `<p>Questions, or a problem with your purchase? Write to <a class="inline-link" href="mailto:${esc(PRODUCT.supportEmail)}">${esc(PRODUCT.supportEmail)}</a>.</p>`,
+    PRODUCT.issuesUrl && `<p>Found a mistake? ${outLink(PRODUCT.issuesUrl, 'Report it on GitHub')}. Reports are public, so leave out personal and order details.</p>`
+  ].filter(Boolean).join('');
 }
 
 
@@ -4468,9 +4570,10 @@ function renderDashboardView() {
       </div>`;
   }).join('');
 
+  const welcome = UPSELL.welcome();
   return `
     <div class="page-anim">
-      <section class="hero">
+      ${welcome || `<section class="hero">
         <div class="hero-copy">
           <div class="hero-kicker"><span class="live-dot"></span>${EDITION === 'free' ? 'Free edition' : 'Full course'} · works offline</div>
           <h1 class="hero-title">Master Linux permissions, <span class="hero-accent">one bit at a time.</span></h1>
@@ -4503,7 +4606,7 @@ function renderDashboardView() {
         </div>
       </section>
 
-      ${metrics}
+      ${metrics}`}
 
       ${renderReviewStrip()}
 
@@ -4597,6 +4700,10 @@ function renderDashboardView() {
               <span>${storageAvailable ? 'Local saving is active. Includes lessons, missions, drills, quiz history, achievements, and your streak.' : 'This browser blocked local storage. Your progress will be lost on refresh. Export a backup before you close the page.'}</span>
             </p>
           </div>
+          ${contactLines() ? `<div class="workspace-col help-col">
+            <h3 class="sub-title">Help</h3>
+            ${contactLines()}
+          </div>` : ''}
         </div>
       </section>
     </div>`;
@@ -4849,6 +4956,7 @@ function renderLessonDetailView() {
       ${practice}
 
       <div class="cta-bar panel">${cta}</div>
+      ${completed ? UPSELL.after('lesson', lesson.slug) : ''}
     </div>`;
 }
 
@@ -5825,6 +5933,7 @@ function renderLabSide() {
       <div class="btn-row">
         ${next ? `<button type="button" class="btn btn-primary btn-sm" data-action="mission-open" data-mission-id="${next.id}">Next mission${icon('arrow-right')}</button>` : `<button type="button" class="btn btn-primary btn-sm" data-action="nav" data-page="labs">All missions</button>`}
       </div>
+      ${UPSELL.after('mission', mission.id)}
     </section>` : '';
 
   return `${done}
@@ -6035,7 +6144,7 @@ function renderExperiment(ex, number) {
   }).join('');
   return `
     <article class="experiment" id="experiment-${ex.id}">
-      <div class="experiment-num">Experiment ${number}</div>
+      <div class="experiment-num">${number ? `Experiment ${number}` : ''}</div>
       <h3>${prose(ex.ask)}</h3>
       ${transcriptMarkup(shown)}
       <div class="predict-options" role="group" aria-label="Your prediction">${options}</div>
@@ -6044,19 +6153,21 @@ function renderExperiment(ex, number) {
         ${transcriptMarkup(result.steps)}
         <p>${prose(ex.why)}</p>
         <button type="button" class="btn btn-secondary btn-sm" data-action="experiment-open" data-id="${ex.id}">${icon('terminal')}Change it and try again in the terminal</button>
+        ${shareExperiment(ex)}
       </div>` : ''}
     </article>`;
 }
 
 function pickExperiment(id, index) {
   const ex = findExperiment(id);
-  const card = document.getElementById(`experiment-${id}`);
+  // The same experiment can also be on a page that is hidden right now.
+  const card = document.querySelector(`.page:not(.hidden) #experiment-${id}`);
   if (!ex || !card || experimentPicks[id] !== undefined) return;
   experimentPicks[id] = index;
   updateStudyStreak();
   saveState();
   card.outerHTML = renderExperiment(ex, card.querySelector('.experiment-num').textContent.replace(/\D/g, ''));
-  const result = document.querySelector(`#experiment-${id} .experiment-result button`);
+  const result = document.querySelector(`.page:not(.hidden) #experiment-${id} .experiment-result button`);
   result?.focus({ preventScroll: true });
 }
 
@@ -6127,17 +6238,23 @@ let drillSession = null;
 function isDrillMastered(id) { return Boolean(appState.drills[id]?.mastered); }
 function countDrillsMastered() { return DRILL_LEVELS.filter(l => isDrillMastered(l.id)).length; }
 
-function startDrill(levelId) {
-  if (!DRILL_LEVELS.some(l => l.id === levelId)) return;
-  drillSession = { levelId, streak: 0, picked: null, q: makeDrill(levelId) };
+function newDrillSession(levelId, seed) {
+  const n = seed || newDrillSeed();
+  return { levelId, streak: 0, picked: null, seed: n, shared: Boolean(seed), q: makeDrill(levelId, seededRand(n)) };
+}
+
+// A seed comes from a link that someone was sent.
+function startDrill(levelId, seed = 0) {
+  if (!DRILL_LEVELS.some(l => l.id === levelId)) return showPage('drill');
+  drillSession = newDrillSession(levelId, seed);
   showPage('drill');
 }
 
 function nextDrill() {
   if (!drillSession) return;
-  drillSession.q = makeDrill(drillSession.levelId);
-  drillSession.picked = null;
+  drillSession = { ...newDrillSession(drillSession.levelId), streak: drillSession.streak };
   renderPage('drill');
+  syncRoute('drill');
   window.scrollTo(0, 0);
 }
 
@@ -6171,7 +6288,7 @@ function handleDrillKey(event) {
 }
 
 function renderDrillView() {
-  if (!drillSession) drillSession = { levelId: DRILL_LEVELS[0].id, streak: 0, picked: null, q: makeDrill(DRILL_LEVELS[0].id) };
+  if (!drillSession) drillSession = newDrillSession(DRILL_LEVELS[0].id);
   const { levelId, q, picked, streak } = drillSession;
   const level = DRILL_LEVELS.find(l => l.id === levelId);
   const record = appState.drills[levelId] || { right: 0, total: 0, best: 0 };
@@ -6206,7 +6323,9 @@ function renderDrillView() {
           <span class="quiz-nav-hint">Keys <kbd>A</kbd>–<kbd>D</kbd> answer, <kbd>Enter</kbd> continues${record.total ? ` · ${record.right} of ${record.total} right so far` : ''}</span>
           ${answered ? `<button type="button" class="btn btn-primary" id="drillNext" data-action="drill-next">Next machine${icon('arrow-right')}</button>` : ''}
         </div>
+        ${answered ? `<div class="share-row">${shareDrill(drillSession)}</div>` : ''}
       </section>
+      ${answered && isDrillMastered(levelId) ? UPSELL.after('drill', levelId) : ''}
       ${UPSELL.cards('drills')}
     </div>`;
 }
@@ -6247,6 +6366,31 @@ UPSELL.cards = (kind, title = 'Also in the full course') => FULL_OUTLINE[kind].l
     <div class="full-grid">${FULL_OUTLINE[kind].map(x => upgradeCard(x.title, x.tier)).join('')}</div>
   </section>` : '';
 
+// One card, in the page, after someone finishes something: what the full course does next with it.
+const NEXT_STEPS = {
+  'lesson:rwx-foundation': ['lessons', 3, 'You can read rwx on a file. On a directory the same letters mean something else, and that is why a file you can\'t read can still be deleted.'],
+  'lesson:octal-notation': ['lessons', 5, 'Some modes have a fourth digit, such as 4755. It makes a program run as its owner, and it is one of the first things an attacker looks for.'],
+  'lesson:access-decision': ['lessons', 8, 'Three triads can\'t say "everyone in ops, and also Dana". Access control lists can.'],
+  'mission:deploy-script': ['missions', 'team-folder', 'You fixed one file. Next, set up a folder where every new file gets the right group by itself.'],
+  'mission:locked-out-owner': ['missions', 'delete-paradox', 'Someone deleted a file they could not even read. Find out how, and stop it from happening again.'],
+  'mission:ssh-keys': ['missions', 'suid-hunt', 'You closed one leak. Next, find the one program on a server that hands out root.'],
+  'drill:classes': ['drills', 'delete', 'You know who may read a file. Who may delete it is a different question, and the answer is rarely in the file.'],
+  'drill:path': ['drills', 'acl', 'You can walk the path. Now read what the plus sign after a mode is hiding.']
+};
+UPSELL.after = (kind, id) => {
+  const next = NEXT_STEPS[`${kind}:${id}`];
+  if (!next) return '';
+  const item = FULL_OUTLINE[next[0]].find(x => x.id === next[1]);
+  return `
+    <aside class="panel next-step" aria-label="In the full course">
+      <p class="next-step-label">In the full course</p>
+      <h3>${esc(item.title)}</h3>
+      <p>${esc(next[2])}</p>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-page="upgrade">See what it includes · ${esc(PRODUCT.price)}</button>
+      ${followLine()}
+    </aside>`;
+};
+
 EXTRA_PAGES.upgrade = {
   title: 'Full course',
   render() {
@@ -6275,8 +6419,9 @@ EXTRA_PAGES.upgrade = {
             <li>${icon('check')}One HTML file that you download and keep</li>
             <li>${icon('check')}Works offline, with no account and no tracking</li>
             <li>${icon('check')}Your progress from the free edition comes with you: export a backup here, import it there</li>
+            ${PRODUCT.refundDays ? `<li>${icon('check')}${PRODUCT.refundDays}-day refund if it isn't right for you</li>` : ''}
           </ul>
-          ${buyButton('btn-lg')}
+          <div>${buyButton('btn-lg')}${followLine()}</div>
         </section>
         <section class="panel">
           <div class="table-wrap"><table class="data-table compare"><thead><tr><th>What you get</th><th>Free</th><th>Full</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -6286,9 +6431,160 @@ EXTRA_PAGES.upgrade = {
           <p>People who run, or want to run, Linux servers: developers who deploy their own work, junior administrators, students, and anyone studying the file-permission topics that Linux certification exams include.</p>
           <h2>What it is not</h2>
           <p>It covers permissions, ownership, ACLs, attributes, and access troubleshooting in depth. It does not teach Linux from zero, and it is not a complete exam-preparation course. The certificate records that you finished this course. It is not an industry certification.</p>
-          ${PRODUCT.supportEmail ? `<p>Questions? Write to <a class="inline-link" href="mailto:${esc(PRODUCT.supportEmail)}">${esc(PRODUCT.supportEmail)}</a>.</p>` : ''}
+          <h2>Help</h2>
+          ${contactLines()}
         </section>
         ${UPSELL.cards('lessons', 'The lessons it adds')}
+      </div>`;
+  }
+};
+
+
+// ============================================================================
+// Free edition only: the puzzle a new visitor meets first, and the page that
+// opens a puzzle someone was sent (#/puzzle or #/puzzle/<experiment id>).
+//
+// As with experiments, no answer is written down. The simulator decides.
+// ============================================================================
+
+const OPENER = {
+  ask: "You can't read this file. Can you delete it?",
+  show: ['ls -ld . secret.txt', 'cat secret.txt'],
+  run: ['rm -f secret.txt', 'ls -l'],
+  options: [['Yes, it will be gone', (out, m) => !m.clone().run('ls').some(l => /secret/.test(l.text))], ['No, permission denied', out => /denied|not permitted/.test(out)]]
+};
+const OPENER_START = { dr: true, dw: true, dx: true, fr: false, fw: false, fx: false };
+let openerPick = null; // this visit only
+let openerBits = { ...OPENER_START };
+let sharedPuzzleId = null;
+
+const bitsValue = (b, who) => (b[`${who}r`] ? 4 : 0) | (b[`${who}w`] ? 2 : 0) | (b[`${who}x`] ? 1 : 0);
+function openerMachine(b = OPENER_START) {
+  return new Sim.Machine({
+    cwd: '/home/learner/box',
+    files: [['d', '/home/learner/box', 'learner', 'learner', bitsValue(b, 'd') << 6 | 0o055], ['f', '/home/learner/box/secret.txt', 'root', 'root', 0o640 | bitsValue(b, 'f'), 'the cake recipe\n']]
+  });
+}
+
+// What you may do with these bits: the simulator says yes or no, the sentence says why.
+function openerAnswers(b) {
+  const machine = openerMachine(b);
+  const ok = want => machine.explain('learner', want, '/home/learner/box/secret.txt').ok;
+  const shut = "Without x on the folder, you can't reach anything inside it.";
+  const file = (bit, letter) => !b.dx ? shut : b[bit] ? `The file's ${letter} is on, and the folder's x lets you reach it.` : `The file's ${letter} is off for you.`;
+  return [
+    ['Read it', ok('r'), file('fr', 'r')],
+    ['Change it', ok('w'), file('fw', 'w')],
+    ['Delete it', ok('delete'), !b.dx ? shut : b.dw ? "Deleting changes the folder, not the file, and the folder's w and x are on." : "Deleting changes the folder, and the folder's w is off."]
+  ];
+}
+
+function runOpener() {
+  const machine = openerMachine();
+  const play = cmds => cmds.map(cmd => ({ prompt: machine.prompt(), cmd, lines: machine.run(cmd) }));
+  const shown = play(OPENER.show);
+  const steps = play(OPENER.run);
+  const out = steps.flatMap(s => s.lines.map(l => l.text)).join('\n');
+  return { shown, steps, answer: OPENER.options.findIndex(([, test]) => test(out, machine)) };
+}
+
+function openerSwitches() {
+  const bit = id => `<button type="button" class="mode-bit" data-action="opener-bit" data-bit="${id}" aria-pressed="${openerBits[id]}" aria-label="${id[0] === 'd' ? 'Folder' : 'File'}: ${{ r: 'read', w: 'write', x: id[0] === 'd' ? 'enter' : 'run' }[id[1]]}">${openerBits[id] ? id[1] : '-'}</button>`;
+  const fixed = text => [...text].map(c => `<span aria-hidden="true">${c}</span>`).join('');
+  return `
+    <div class="opener-lab">
+      <h2>Now change the rules</h2>
+      <p>Tap the boxed letters to switch each permission on or off, and watch the answers change.</p>
+      <div class="opener-grid">
+        <div>
+          <h3>The folder is yours</h3>
+          <div class="mode-row" role="group" aria-label="Your permissions on the folder">${fixed('d')}${bit('dr')}${bit('dw')}${bit('dx')}${fixed('r-xr-x')}</div>
+          <p>You own it, so Linux checks the first three letters and ignores the rest.</p>
+          <h3>The file inside belongs to root</h3>
+          <div class="mode-row" role="group" aria-label="Your permissions on the file">${fixed('-rw-r--')}${bit('fr')}${bit('fw')}${bit('fx')}</div>
+          <p>You are not its owner and not in its group, so only the last three letters count.</p>
+        </div>
+        <dl class="opener-answers" aria-live="polite">${openerAnswers(openerBits).map(([what, ok, why]) => `<div class="${ok ? 'yes' : 'no'}"><dt><span>${ok ? 'Yes' : 'No'}</span>${what}</dt><dd>${esc(why)}</dd></div>`).join('')}</dl>
+      </div>
+    </div>`;
+}
+
+function openerInner() {
+  const { shown, steps, answer } = runOpener();
+  const answered = openerPick !== null;
+  const lesson = getCurrentLesson() || CURRICULUM[0];
+  const options = OPENER.options.map(([text], i) => {
+    const cls = !answered ? '' : i === answer ? ' is-correct' : i === openerPick ? ' is-wrong' : '';
+    return `<button type="button" class="predict-option${cls}" data-action="opener-pick" data-index="${i}" ${answered ? 'disabled' : ''}><span>${esc(text)}</span>${cls ? icon(i === answer ? 'check' : 'x') : ''}</button>`;
+  }).join('');
+  return `
+    <section class="panel opener">
+      <div class="opener-top">
+        <div>
+          <h1 class="hero-title">You can't read this file. <span class="hero-accent">Can you delete it?</span></h1>
+          <p class="hero-text">The folder is yours. The file inside belongs to root. Take a guess, then watch it run on a simulated Linux machine.</p>
+        </div>
+        <div>
+          ${transcriptMarkup(shown)}
+          <div class="predict-options" role="group" aria-label="Your guess">${options}</div>
+        </div>
+      </div>
+      ${answered ? `
+        <div class="experiment-result opener-result" role="status" tabindex="-1">
+          <strong class="${openerPick === answer ? 'good' : 'bad'}">${openerPick === answer ? 'You got it. The file is gone.' : 'Surprised? The file is gone.'}</strong>
+          ${transcriptMarkup(steps)}
+          <p>Deleting a file changes the folder that lists it, not the file. You may write to the folder, so nobody asked the file. Shared folders such as <code>/tmp</code> add one more bit to stop exactly this.</p>
+        </div>
+        ${openerSwitches()}
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-action="lesson-open" data-slug="${lesson.slug}"><span>Learn to read those letters</span>${icon('arrow-right')}</button>
+          <button type="button" class="btn btn-secondary btn-lg" data-action="drill-level" data-level="${DRILL_LEVELS[0].id}">${icon('target')}<span>Try another puzzle</span></button>
+        </div>
+        <div class="share-row">${shareButton('puzzle', OPENER.ask)}</div>` : `
+        <p class="opener-skip">Free, with no sign-up. <button type="button" class="link-button" data-action="nav" data-page="lessons">Go straight to the lessons</button></p>`}
+    </section>`;
+}
+const renderOpener = () => `<div class="opener-mount">${openerInner()}</div>`;
+
+// The puzzle can be on the dashboard and on its own page, so work from the button that was pressed.
+function redrawOpener(target, focus) {
+  const mount = target.closest('.opener-mount');
+  if (!mount) return;
+  mount.innerHTML = openerInner();
+  mount.querySelector(focus)?.focus({ preventScroll: true });
+}
+function pickOpener(target) {
+  if (openerPick !== null) return;
+  openerPick = Number(target.dataset.index);
+  redrawOpener(target, '.opener-result');
+}
+function toggleOpenerBit(target) {
+  const { bit } = target.dataset;
+  openerBits[bit] = !openerBits[bit];
+  redrawOpener(target, `[data-bit=${bit}]`);
+}
+
+// Someone who has done nothing yet sees the puzzle in place of the dashboard's welcome.
+function isNewcomer() {
+  return !Object.keys(appState.drills).length && getTotalXP() === 0 && !Object.values(appState.progress).some(p => p.status === 'in_progress' || p.status === 'completed');
+}
+UPSELL.welcome = () => isNewcomer() ? renderOpener() : '';
+
+EXTRA_PAGES.puzzle = {
+  title: 'Puzzle',
+  route: () => sharedPuzzleId ? `#/puzzle/${sharedPuzzleId}` : '#/puzzle',
+  open(id) { sharedPuzzleId = id && findExperiment(id) ? id : null; showPage('puzzle'); },
+  render() {
+    const ex = sharedPuzzleId && findExperiment(sharedPuzzleId);
+    if (!ex) return `<div class="page-anim">${renderOpener()}</div>`;
+    return `
+      <div class="page-anim">
+        ${pageHead('Puzzle', 'Predict, then run', 'Decide first. Then the commands run on a simulated machine, and you see what actually happens.')}
+        <section class="panel detail-panel">${renderExperiment(ex, '')}</section>
+        <button type="button" class="toolkit-link detail-panel" data-action="nav" data-page="dashboard">
+          <span class="toolkit-link-icon">${icon('book')}</span>
+          <span><strong>Learn how this works</strong><span>Free lessons and more puzzles, with no sign-up.</span></span>${icon('arrow-right')}
+        </button>
       </div>`;
   }
 };
@@ -6891,13 +7187,15 @@ function routeFor(pageId) {
     'guide-detail': ['guide', currentGuideSlug], 'fixit-detail': ['fixit', currentFixitSlug],
     lab: ['terminal', labSession?.mission.id]
   }[pageId];
+  if (EXTRA_PAGES[pageId]?.route) return EXTRA_PAGES[pageId].route();
+  if (pageId === 'drill' && drillSession?.shared) return `#/drill/${drillSession.levelId}/${drillSession.seed}`;
   if (detail) return detail[1] ? `#/${detail[0]}/${detail[1]}` : '#/dashboard';
   if (pageId === 'quiz' || pageId === 'quiz-results') return '#/quizzes';
   return `#/${pageId}`;
 }
 
 function openRoute(hash) {
-  const [page, id] = String(hash || '').replace(/^#\/?/, '').split('/').map(part => { try { return decodeURIComponent(part); } catch { return ''; } });
+  const [page, id, seed] = String(hash || '').replace(/^#\/?/, '').split('/').map(part => { try { return decodeURIComponent(part); } catch { return ''; } });
   if (page === 'lesson' && getLessonBySlug(id)) {
     if (appState.progress[getLessonBySlug(id).id].status !== 'locked') return openLesson(id);
     currentLessonSlug = id;
@@ -6907,6 +7205,8 @@ function openRoute(hash) {
   if (page === 'guide' && getGuideBySlug(id)) return openGuide(id);
   if (page === 'fixit' && getFixitBySlug(id)) return openFixit(id);
   if (page === 'terminal' && getMissionById(id)) return openMission(id);
+  if (page === 'drill' && /^[1-9]\d{0,8}$/.test(seed || '')) return startDrill(id, Number(seed));
+  if (EXTRA_PAGES[page]?.open) return EXTRA_PAGES[page].open(id);
   const listed = Object.keys(PAGE_TITLES).includes(page) && !NAV_PARENT[page] && document.getElementById(`page-${page}`);
   return showPage(listed ? page : 'dashboard');
 }
@@ -7901,6 +8201,9 @@ function handleGlobalClick(event) {
     case 'drill-level': startDrill(target.dataset.level); break;
     case 'drill-pick': pickDrill(target.dataset.optionId); break;
     case 'drill-next': nextDrill(); break;
+    case 'share-puzzle': sharePuzzle(target.dataset.route, target.dataset.question); break;
+    case 'opener-pick': pickOpener(target); break;
+    case 'opener-bit': toggleOpenerBit(target); break;
     case 'exam-start': beginQuiz(buildExam()); break;
     case 'certificate-print': window.print(); break;
     case 'workbench-bit': toggleWorkbenchBit(target.dataset.group, target.dataset.bit); break;
