@@ -947,8 +947,9 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
 .modal-card h2 { font-size: 1.22rem; font-weight: 720; letter-spacing: -0.02em; margin-bottom: 7px; }
 .modal-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.62; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }
-.toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: flex; flex-direction: column; gap: 9px; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
-.toast { display: flex; align-items: flex-start; gap: 11px; padding: 12px 13px; border-radius: 13px; background: rgba(15, 23, 38, 0.97); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); animation: toastIn 0.32s var(--ease) both; pointer-events: auto; backdrop-filter: blur(10px); }
+/* Under the top bar and click-through, so a notice never blocks the next button. */
+.toast-stack { position: fixed; right: 20px; top: 84px; z-index: 200; display: flex; flex-direction: column; gap: 9px; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.toast { display: flex; align-items: flex-start; gap: 11px; padding: 12px 13px; border-radius: 13px; background: rgba(15, 23, 38, 0.97); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); animation: toastIn 0.32s var(--ease) both; backdrop-filter: blur(10px); }
 .toast.leaving { animation: toastOut 0.25s ease both; }
 @keyframes toastIn { from { opacity: 0; transform: translateX(18px) scale(0.97); } to { opacity: 1; transform: translateX(0) scale(1); } }
 @keyframes toastOut { to { opacity: 0; transform: translateX(18px) scale(0.97); } }
@@ -956,7 +957,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
 .toast-content { flex: 1; min-width: 0; }
 .toast-title { font-size: 0.82rem; font-weight: 700; line-height: 1.35; }
 .toast-msg { font-size: 0.76rem; color: var(--muted); line-height: 1.45; margin-top: 1px; overflow-wrap: anywhere; }
-.toast-close { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 1rem; line-height: 1; }
+.toast-close { pointer-events: auto; flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 1rem; line-height: 1; }
 .toast-close:hover { background: rgba(148, 163, 184, 0.1); color: var(--ink); }
 .toast.toast-success { border-color: rgba(74, 222, 128, 0.3); }
 .toast.toast-success .toast-icon { background: var(--green-soft); color: var(--green); }
@@ -1075,7 +1076,8 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
   .lb-summary-item { min-width: 96px; padding: 11px 12px; }
   .doc-banner { flex-direction: column; }
   .flow { gap: 5px; }
-  .toast-stack { right: 12px; bottom: 12px; }
+  .toast-stack { right: 12px; top: 68px; }
+  .toast:nth-last-child(n+3) { display: none; }
   .modal-card { padding: 22px 19px 18px; }
   .step-name { display: none; }
   .stepper { gap: 4px; }
@@ -1363,7 +1365,6 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
 .buy-soon { padding: 11px 18px; font-size: 0.9rem; color: var(--ink-2); border: 1px dashed var(--line-strong); border-radius: 11px; }
 .compare td:not(:first-child), .compare th:not(:first-child) { width: 90px; text-align: center; }
 
-.exam-start { align-items: center; margin-top: 20px; }
 .certificate-tools { display: flex; align-items: flex-end; gap: 14px; max-width: 760px; margin: 28px 0 16px; }
 .certificate { max-width: 760px; padding: 52px 48px; text-align: center; color: #1b2433; background: #fbfaf6; border: 1px solid #d9d3c3; outline: 3px solid #b98a2f; outline-offset: -14px; border-radius: 6px; }
 .certificate-kicker { font-size: 0.95rem; color: #8a6a22; font-weight: 600; }
@@ -1440,9 +1441,31 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
 .legal details { margin-top: 10px; }
 .legal summary { cursor: pointer; font-weight: 600; }
 .legal pre { margin: 10px 0 0; padding: 14px; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--ink-2); background: #05080e; border: 1px solid var(--line); border-radius: 11px; }
+
+/* ---------- Two-part exam ---------- */
+.exam-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 16px 0; }
+.exam-parts .panel { display: flex; flex-direction: column; align-items: flex-start; }
+.exam-parts p { margin: 8px 0 18px; color: var(--ink-2); line-height: 1.6; }
+.exam-parts .btn { margin-top: auto; }
+.exam-needs { margin: 16px 0 10px; font-size: 0.95rem; }
+.exam-note { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: var(--amber-bright); font-size: 0.9rem; line-height: 1.5; }
+.exam-note.good { color: var(--green); }
+.exam-tip { margin: 14px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
+.lab-side .panel-title + .btn-row { margin-top: 12px; }
+.exam-review { margin-bottom: 16px; }
+.exam-review details { margin-top: 12px; }
+.exam-review summary { cursor: pointer; font-weight: 600; }
+.exam-review pre { margin: 10px 0; padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.7; background: #05080e; border: 1px solid var(--line); border-radius: 11px; }
 </style>
 </head>
 <body>
+<noscript>
+  <div style="position:fixed;inset:0;z-index:999;overflow:auto;padding:32px 24px;background:#070b14;color:#eef3fb;font:17px/1.6 system-ui,sans-serif">
+    <h1 style="font-size:26px;line-height:1.3">This app needs a browser with JavaScript</h1>
+    <p style="margin-top:14px">You are probably seeing a file preview. iPhones and iPads show downloaded files this way, and the preview cannot run the lessons.</p>
+    <p style="margin-top:14px"><b>To start:</b> open this file on a computer in Chrome, Edge, Firefox, or Safari. If you are on a computer already, turn on JavaScript for this page.</p>
+  </div>
+</noscript>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
@@ -1500,7 +1523,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
         <div class="brand-mark" aria-hidden="true"><span>&gt;_</span></div>
         <div class="brand-copy">
           <div class="brand-name">RWX Lab</div>
-          <div class="brand-sub">Linux permissions · v7.1</div>
+          <div class="brand-sub">Linux permissions · v7.2</div>
         </div>
       </div>
       <button type="button" class="icon-btn sidebar-close" data-action="close-sidebar" aria-label="Close navigation">
@@ -1632,7 +1655,7 @@ dialog.modal::backdrop { background: rgba(3, 6, 12, 0.76); backdrop-filter: blur
 
 <script>const EDITION = 'free';
 
-const FULL_OUTLINE = {"totals":{"lessons":11,"missions":10,"scenarios":5,"guides":3,"drills":5,"questions":45,"experiments":22},"lessons":[{"id":3,"tier":"intermediate","order":3,"title":"Directory Permissions — The Delete Paradox","minutes":25},{"id":4,"tier":"intermediate","order":4,"title":"Least Privilege — Grant Only What Is Needed","minutes":20},{"id":5,"tier":"advanced","order":5,"title":"SUID & SGID — Special Bits and Privilege Boundaries","minutes":30},{"id":6,"tier":"advanced","order":6,"title":"The Sticky Bit — /tmp's Guardian","minutes":15},{"id":7,"tier":"expert","order":7,"title":"chattr +i — The Immutable Shield","minutes":25},{"id":8,"tier":"expert","order":8,"title":"Access Control Lists — Fine-Grained Access","minutes":30},{"id":9,"tier":"expert","order":9,"title":"umask Mastery — Secure Defaults for New Files","minutes":20},{"id":11,"tier":"expert","order":10,"title":"Permission Denied — A Method That Always Works","minutes":25}],"missions":[{"id":"delete-paradox","tier":"intermediate","title":"Who deleted my thesis?"},{"id":"team-folder","tier":"intermediate","title":"A shared folder that stays shared"},{"id":"suid-hunt","tier":"advanced","title":"Hunt the rogue SUID binary"},{"id":"web-shell","tier":"advanced","title":"Clean up after the web shell"},{"id":"contractor-acl","tier":"expert","title":"One file for the contractor"},{"id":"tamper-proof","tier":"expert","title":"Logs that only grow, backups that stay"},{"id":"triage","tier":"expert","title":"Permission denied: find every cause"}],"scenarios":[{"id":1,"tier":"intermediate","title":"The Compromised Web Server"},{"id":2,"tier":"advanced","title":"The Rogue SUID Binary"},{"id":4,"tier":"expert","title":"The Shared Development Server"},{"id":3,"tier":"expert","title":"Ransomware-Proof Backup Strategy"}],"guides":[{"id":"docker-setup","title":"Docker setup on Ubuntu"},{"id":"wireguard-vpn","title":"WireGuard VPN from scratch"}],"drills":[{"id":"delete","title":"The delete paradox"},{"id":"acl","title":"Behind the plus sign"},{"id":"create","title":"Born this way"}]};
+const FULL_OUTLINE = {"totals":{"lessons":11,"missions":12,"scenarios":5,"guides":3,"drills":5,"questions":75,"experiments":22},"lessons":[{"id":3,"tier":"intermediate","order":3,"title":"Directory Permissions — The Delete Paradox","minutes":25},{"id":4,"tier":"intermediate","order":4,"title":"Least Privilege — Grant Only What Is Needed","minutes":20},{"id":5,"tier":"advanced","order":5,"title":"SUID & SGID — Special Bits and Privilege Boundaries","minutes":30},{"id":6,"tier":"advanced","order":6,"title":"The Sticky Bit — /tmp's Guardian","minutes":15},{"id":7,"tier":"expert","order":7,"title":"chattr +i — The Immutable Shield","minutes":25},{"id":8,"tier":"expert","order":8,"title":"Access Control Lists — Fine-Grained Access","minutes":30},{"id":9,"tier":"expert","order":9,"title":"umask Mastery — Secure Defaults for New Files","minutes":20},{"id":11,"tier":"expert","order":10,"title":"Permission Denied — A Method That Always Works","minutes":25}],"missions":[{"id":"delete-paradox","tier":"intermediate","title":"Who deleted my thesis?"},{"id":"team-folder","tier":"intermediate","title":"A shared folder that stays shared"},{"id":"blind-drop","tier":"advanced","title":"Hand it in, hands off"},{"id":"suid-hunt","tier":"advanced","title":"Hunt the rogue SUID binary"},{"id":"web-shell","tier":"advanced","title":"Clean up after the web shell"},{"id":"leaky-reports","tier":"expert","title":"The leak that keeps coming back"},{"id":"contractor-acl","tier":"expert","title":"One file for the contractor"},{"id":"tamper-proof","tier":"expert","title":"Logs that only grow, backups that stay"},{"id":"triage","tier":"expert","title":"Permission denied: find every cause"}],"scenarios":[{"id":1,"tier":"intermediate","title":"The Compromised Web Server"},{"id":2,"tier":"advanced","title":"The Rogue SUID Binary"},{"id":4,"tier":"expert","title":"The Shared Development Server"},{"id":3,"tier":"expert","title":"Ransomware-Proof Backup Strategy"}],"guides":[{"id":"docker-setup","title":"Docker setup on Ubuntu"},{"id":"wireguard-vpn","title":"WireGuard VPN from scratch"}],"drills":[{"id":"delete","title":"The delete paradox"},{"id":"acl","title":"Behind the plus sign"},{"id":"create","title":"Born this way"}]};
 
 // ============================================================================
 // What is for sale. Edit this file, then run: node build.mjs
@@ -1790,7 +1813,7 @@ const CURRICULUM = [
 
 const QUIZZES = [
   {
-    id: 1, lessonId: 1, lessonSlug: 'rwx-foundation', title: 'rwx Foundation Assessment', passingScore: 80, timeLimit: 8,
+    id: 1, lessonId: 1, lessonSlug: 'rwx-foundation', title: 'rwx Foundation Assessment', passingScore: 80, timeLimit: 11,
     questions: [
       {
         id: 'q1', text: 'What does the permission string -rwxr-xr-x represent in octal?', type: 'multiple_choice', difficulty: 1, xp: 10,
@@ -1814,13 +1837,25 @@ const QUIZZES = [
       },
       {
         id: 'q5', text: "Scenario: ls -la shows lrwxrwxrwx. What type of entry is this, and what does 777 mean here?", type: 'multiple_choice', difficulty: 2, xp: 15,
-        options: [{ id: 'a', text: 'A regular file with dangerous permissions' }, { id: 'b', text: 'A symbolic link. Its mode is normally 777 and access depends on the target' }, { id: 'c', text: 'A directory with full access for everyone' }, { id: 'd', text: 'A socket with world access' }],
+        options: [{ id: 'a', text: 'A regular file that every user on the system can change and run' }, { id: 'b', text: 'A symbolic link. Access depends on its target, not on this mode' }, { id: 'c', text: 'A directory in which every user can list, add, and delete files' }, { id: 'd', text: 'A socket that accepts connections from any user on the system' }],
         correct: 'b', explanation: 'The leading l marks a symbolic link. Linux normally reports 777 for the link itself. Access to the data is checked against the target file permissions.'
+      },
+      {
+        id: 'q6', text: 'Which octal mode is this?', type: 'multiple_choice', difficulty: 2, xp: 15,
+        code: '-rw-r-x--x 1 dana web 512 report.sh',
+        options: [{ id: 'a', text: '641' }, { id: 'b', text: '651' }, { id: 'c', text: '653' }, { id: 'd', text: '751' }],
+        correct: 'b', explanation: 'Owner rw- is 4+2 = 6, group r-x is 4+1 = 5, and others --x is 1. The mode is 651.'
+      },
+      {
+        id: 'q7', text: 'Dana is not root. tool is a compiled program, and tool.sh is a bash script. Which of them can Dana run?', type: 'multiple_choice', difficulty: 4, xp: 25,
+        code: '-rwx--x--x 1 root root 9032 tool\n-rwx--x--x 1 root root  214 tool.sh',
+        options: [{ id: 'a', text: 'Both, because others have execute permission on each file' }, { id: 'b', text: 'Only tool.sh, because bash runs scripts and the kernel does not' }, { id: 'c', text: 'Only tool, because bash would have to read tool.sh' }, { id: 'd', text: 'Neither, because running any file needs read permission too' }],
+        correct: 'c', explanation: 'The kernel loads a compiled program itself, so x is enough. A script is opened and read by its interpreter, which runs as Dana, and others have no r on it.'
       }
     ]
   },
   {
-    id: 2, lessonId: 2, lessonSlug: 'octal-notation', title: 'Octal Notation Challenge', passingScore: 75, timeLimit: 6,
+    id: 2, lessonId: 2, lessonSlug: 'octal-notation', title: 'Octal Notation Challenge', passingScore: 75, timeLimit: 9,
     questions: [
       {
         id: 'q1', text: 'What permission does the octal value 4 represent?', type: 'multiple_choice', difficulty: 1, xp: 10,
@@ -1841,15 +1876,26 @@ const QUIZZES = [
         id: 'q4', text: 'What is the binary representation of permission 5?', type: 'multiple_choice', difficulty: 1, xp: 10,
         options: [{ id: 'a', text: '010' }, { id: 'b', text: '101' }, { id: 'c', text: '110' }, { id: 'd', text: '011' }],
         correct: 'b', explanation: '5 = 4 + 1 = read + execute. The bits are 100 | 001 = 101, written as r-x.'
+      },
+      {
+        id: 'q5', text: 'What is the mode of notes.txt after these commands?', type: 'multiple_choice', difficulty: 2, xp: 15,
+        code: '$ stat -c %a notes.txt\n664\n$ chmod g-w,o= notes.txt',
+        options: [{ id: 'a', text: '600' }, { id: 'b', text: '644' }, { id: 'c', text: '660' }, { id: 'd', text: '640' }],
+        correct: 'd', explanation: 'The file starts at 664. g-w removes the group\'s write bit, which leaves r--, and o= clears everything for others. That is rw-r-----, or 640.'
+      },
+      {
+        id: 'q6', text: 'Somebody types chmod 75 notes.txt by mistake. What happens?', type: 'multiple_choice', difficulty: 3, xp: 20,
+        options: [{ id: 'a', text: 'The mode becomes 0075, so the owner loses all access' }, { id: 'b', text: 'The mode becomes 0750, because digits are filled in on the right' }, { id: 'c', text: 'chmod refuses, because it needs at least three digits' }, { id: 'd', text: 'The mode becomes 0775, because the owner digit defaults to 7' }],
+        correct: 'a', explanation: 'Octal digits are read from the right, and missing ones are zeros on the left. 75 means 0075: nothing for the owner, rwx for the group, and r-x for others.'
       }
     ]
   },
   {
-    id: 10, lessonId: 10, lessonSlug: 'access-decision', title: 'Access Decision Check', passingScore: 80, timeLimit: 8,
+    id: 10, lessonId: 10, lessonSlug: 'access-decision', title: 'Access Decision Check', passingScore: 80, timeLimit: 11,
     questions: [
       {
         id: 'q1', text: 'You own a file with mode 0077 and you are not root. Can you read it?', type: 'multiple_choice', difficulty: 2, xp: 15,
-        options: [{ id: 'a', text: 'Yes, because group and others can read it' }, { id: 'b', text: 'No, because you match the owner class and its triad is ---' }, { id: 'c', text: 'Yes, because owners can always read their files' }, { id: 'd', text: 'Only through a symbolic link' }],
+        options: [{ id: 'a', text: 'Yes, because both group and others have full access to the file' }, { id: 'b', text: 'No, because you match the owner class and its triad is ---' }, { id: 'c', text: 'Yes, because an owner can always read files that they created' }, { id: 'd', text: 'Only if you are also a member of the group that owns the file' }],
         correct: 'b', explanation: 'The first matching class decides. You are the owner, so the kernel uses --- and stops. You can still run chmod u+r, because changing a mode depends on ownership.'
       },
       {
@@ -1859,13 +1905,25 @@ const QUIZZES = [
       },
       {
         id: 'q3', text: 'Alice is in the group staff. A file is owned by bob:staff with mode 604. What can Alice do?', type: 'multiple_choice', difficulty: 3, xp: 20,
-        options: [{ id: 'a', text: 'Read it, because others have r--' }, { id: 'b', text: 'Read and write it' }, { id: 'c', text: 'Nothing, because the group triad is ---' }, { id: 'd', text: 'Read it only if she uses sudo -u bob' }],
+        options: [{ id: 'a', text: 'Read it, because others have r-- and Alice is one of them' }, { id: 'b', text: 'Read and write it, because staff owns the file with Bob' }, { id: 'c', text: 'Nothing, because the group triad is ---' }, { id: 'd', text: 'Read it only if she uses sudo -u bob' }],
         correct: 'c', explanation: 'Alice matches the group class, so she gets --- and the others triad is not consulted. A mode like 604 is a real way to exclude one group while everyone else keeps access.'
       },
       {
         id: 'q4', text: 'You run sudo usermod -aG docker dana. Dana is already logged in and still gets Permission denied. Why?', type: 'multiple_choice', difficulty: 3, xp: 20,
-        options: [{ id: 'a', text: 'Group membership is read at login, so the running session does not have it' }, { id: 'b', text: 'usermod needs a reboot to write /etc/group' }, { id: 'c', text: 'The -a option removed the group again' }, { id: 'd', text: 'Groups only apply to files Dana owns' }],
+        options: [{ id: 'a', text: 'Groups are read at login, so this session does not have it yet' }, { id: 'b', text: 'usermod only writes the change to /etc/group after a restart' }, { id: 'c', text: 'The -a option removed Dana from the group that was just added' }, { id: 'd', text: 'Group access only applies to files that Dana already owns here' }],
         correct: 'a', explanation: 'Each process carries the group list it was given at login. Logging in again refreshes it, and newgrp docker does so for one shell. Compare id with id dana: the first shows the session, the second shows the database.'
+      },
+      {
+        id: 'q5', text: 'Root types ./run.sh. What happens?', type: 'multiple_choice', difficulty: 4, xp: 25,
+        code: '-rw-r--r-- 1 root root 88 /opt/run.sh',
+        options: [{ id: 'a', text: 'It runs, because root skips every permission check on files' }, { id: 'b', text: 'It runs, because the kernel gives root the owner\'s permissions' }, { id: 'c', text: 'It is refused, because no class has execute permission' }, { id: 'd', text: 'It is refused, because root may not run files in /opt directly' }],
+        correct: 'c', explanation: 'Root may read and write any file, but to execute a regular file at least one of the three x bits must be set. Here none is.'
+      },
+      {
+        id: 'q6', text: 'Dana\'s primary group is sales. What can Dana do with plan.txt?', type: 'multiple_choice', difficulty: 3, xp: 20,
+        code: '$ id -nG dana\nsales web docker\n$ ls -l plan.txt\n-rw-rw---- 1 bob web 40 plan.txt',
+        options: [{ id: 'a', text: 'Read it but not edit it, because web is only a secondary group' }, { id: 'b', text: 'Edit it, because any of a user\'s groups can match' }, { id: 'c', text: 'Nothing, because only the primary group is checked' }, { id: 'd', text: 'Nothing, until the shell is switched with newgrp web' }],
+        correct: 'b', explanation: 'The kernel compares the file\'s group with the primary group and with every supplementary group. Dana is in web, so the group triad rw- applies.'
       }
     ]
   }
@@ -2821,6 +2879,7 @@ const Sim = (() => {
     constructor(setup = {}) {
       this.users = { root: { uid: 0, group: 'root', home: '/root' } };
       this.groups = { root: { gid: 0, members: [] }, sudo: { gid: 27, members: [] }, shadow: { gid: 42, members: [] } };
+      this.exam = Boolean(setup.exam); // the exam switches off the explain command
       this.clock = 0;
       this.status = 0;
       this.history = [];
@@ -3993,6 +4052,7 @@ const Sim = (() => {
       if (flags.r) l.reverse();
       l.forEach(x => io.out(x + '\n')); return r.status; } },
     explain: { use: 'explain USER r|w|x|delete PATH', about: 'Lab only: show how the kernel reaches its decision', run(args, io) {
+      if (this.exam) { io.err('explain is switched off in the exam. Try sudo -u NAME, namei -l, getfacl, or lsattr.\n'); return 1; }
       const want = { r: 'r', read: 'r', w: 'w', write: 'w', x: 'x', execute: 'x', delete: 'delete', rm: 'delete' }[args[1]];
       if (args.length !== 3 || !want) throw new UsageError('usage: explain USER r|w|x|delete PATH   for example: explain alice w /srv/report.txt');
       if (!this.users[args[0]]) throw new UsageError(`no such user: ${args[0]}`);
@@ -5212,7 +5272,7 @@ function renderQuizResultsView() {
   const lesson = getLessonById(r.lessonId);
   const pctClass = r.passed ? 'pass' : 'fail';
   const xpText = r.isReview ? 'Review session · schedule updated' : r.earnedXP > 0 ? `+${r.earnedXP} XP earned` : r.passed ? 'Pass already rewarded · no new XP' : 'No XP this attempt';
-  const headline = r.isReview ? 'Review finished.' : r.isExam && r.passed ? 'You passed the final exam.' : r.passed ? 'Assessment passed.' : 'Not passed yet.';
+  const headline = r.isReview ? 'Review finished.' : r.isExam && r.passed ? 'You passed the written part.' : r.passed ? 'Assessment passed.' : 'Not passed yet.';
   let sub = r.passed
     ? `You scored ${r.score}% against a ${r.passingScore}% pass mark.`
     : `You scored ${r.score}%. You need ${r.passingScore}% to pass. Review the explanations, then try a fresh shuffle.`;
@@ -5264,7 +5324,7 @@ function renderQuizResultsView() {
       </section>
 
       <div class="result-actions">
-        ${r.isExam ? `<button type="button" class="btn btn-primary" data-action="nav" data-page="exam">${icon('award')}${r.passed ? 'Certificate' : 'Back to the exam page'}</button>` : ''}
+        ${r.isExam ? `<button type="button" class="btn btn-primary" data-action="nav" data-page="exam">${icon('award')}Back to the exam page</button>` : ''}
         <button type="button" class="btn ${r.isExam ? 'btn-secondary' : 'btn-primary'}" data-action="quiz-retry">${icon('shuffle')}${r.isReview ? 'Review more' : 'Retry · new shuffle'}</button>
         <button type="button" class="btn btn-secondary" data-action="nav" data-page="quizzes">${icon('target')}Quiz Arena</button>
         ${lesson ? `<button type="button" class="btn btn-ghost" data-action="lesson-open" data-slug="${lesson.slug}">${icon('book')}Review lesson</button>` : ''}
@@ -5960,6 +6020,7 @@ function openMission(id) {
 function resetLab() {
   if (!labSession) return;
   labSession = newLabSession(labSession.mission);
+  if (labSession.mission.exam) practicalReset(labSession);
   renderPage('lab');
   showToast('Machine reset', 'You have a fresh copy of the system.', 'info');
 }
@@ -6006,6 +6067,7 @@ function labLineMarkup(line) {
 
 function renderLabSide() {
   const { mission, machine } = labSession;
+  if (mission.exam) return renderExamSide(mission);
   const passed = evaluateGoals(mission, machine);
   const next = getNextMission(mission.id);
   const goals = mission.goals.map((goal, i) => `
@@ -6055,8 +6117,8 @@ function renderLabView() {
   return `
     <div class="page-anim lab-page">
       <div class="detail-top">
-        <button type="button" class="btn btn-ghost btn-sm" data-action="nav" data-page="labs">${icon('arrow-left')}All missions</button>
-        <div class="lab-tags">${mission.sandbox ? '' : `${tierPill(mission.tier)}<span class="panel-chip">+${mission.xp} XP</span>`}</div>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="nav" data-page="${mission.exam ? 'exam' : 'labs'}">${icon('arrow-left')}${mission.exam ? 'Exam page' : 'All missions'}</button>
+        <div class="lab-tags">${mission.sandbox ? '' : mission.exam ? examClock() : `${tierPill(mission.tier)}<span class="panel-chip">+${mission.xp} XP</span>`}</div>
       </div>
       <h1 class="page-title lab-title">${esc(mission.title)}</h1>
       <div class="lab-layout">
@@ -6125,7 +6187,7 @@ function runLabCommand(input) {
   }
   if (machine.cleared) { machine.cleared = false; labClear(); }
   output.forEach(({ stream, text }) => labPrint({ kind: stream, text }));
-  if (!session.tipShown && output.some(l => /Permission denied|Operation not permitted/.test(l.text))) {
+  if (!session.tipShown && !session.mission.exam && output.some(l => /Permission denied|Operation not permitted/.test(l.text))) {
     session.tipShown = true;
     labPrint({ kind: 'note', text: `Tip: "explain ${machine.cred.user} r PATH" shows each check behind an answer like this. Use r, w, x, or delete.` });
   }
@@ -6135,7 +6197,7 @@ function runLabCommand(input) {
 
 function finishMissionIfSolved() {
   const { mission, machine } = labSession;
-  if (labSession.solved || !mission.goals.length || !evaluateGoals(mission, machine).every(Boolean)) return;
+  if (mission.exam || labSession.solved || !mission.goals.length || !evaluateGoals(mission, machine).every(Boolean)) return;
   labSession.solved = true;
   labPrint({ kind: 'win', text: 'All goals met. Mission complete.' });
   updateStudyStreak();
@@ -6503,7 +6565,7 @@ EXTRA_PAGES.upgrade = {
       ['Quiz questions with spaced review', here.questions, t.questions],
       ['Server guides', here.guides, t.guides],
       ['Fix-It Sheets and the chmod calculator', 'All', 'All'],
-      ['Final exam and printable certificate of completion', 'No', 'Yes']
+      ['Two-part final exam, with 3 broken machines to repair, and a printable certificate', 'No', 'Yes']
     ].map(([what, a, b]) => `<tr><td>${esc(what)}</td><td>${a}</td><td><b>${b}</b></td></tr>`).join('');
     return `
       <div class="page-anim upgrade-page">
@@ -6514,6 +6576,7 @@ EXTRA_PAGES.upgrade = {
             <li>${icon('check')}One HTML file that you download and keep</li>
             <li>${icon('check')}Works offline, with no account and no tracking</li>
             <li>${icon('check')}A license for one person, on all of your devices</li>
+            <li>${icon('info')}Use a computer for the full course. iPhones and iPads only preview downloaded files, so the lessons will not run there</li>
             <li>${icon('check')}Your progress from the free edition comes with you: export a backup here, import it there</li>
             ${PRODUCT.refundDays ? `<li>${icon('check')}${PRODUCT.refundDays}-day refund if it isn't right for you</li>` : ''}
           </ul>
@@ -6815,11 +6878,13 @@ function getTotalXP() {
   const missionXP = MISSIONS.reduce((sum, m) => sum + (isMissionDone(m.id) ? m.xp : 0), 0);
   const badgeXP = ACHIEVEMENTS.reduce((sum, a) => sum + (appState.achievements.includes(a.slug) ? a.xp : 0), 0);
   const drillXP = countDrillsMastered() * DRILL_XP;
-  const examXP = isExamPassed() ? EXAM.xp : 0;
+  const examXP = (isWrittenPassed() ? EXAM.xp : 0) + (isPracticalPassed() ? PRACTICAL.xp : 0);
   return lessonXP + quizXP + scenarioXP + missionXP + drillXP + examXP + badgeXP;
 }
 
-function isExamPassed() { return typeof EXAM !== 'undefined' && appState.exam.attempts.some(a => a.passed); }
+// The final exam has two parts. Only the full edition has either.
+function isWrittenPassed() { return typeof EXAM !== 'undefined' && appState.exam.attempts.some(a => a.passed); }
+function isPracticalPassed() { return typeof PRACTICAL !== 'undefined' && appState.exam.practicals.some(a => a.passed); }
 
 function getCurrentLesson() {
   const ordered = [...CURRICULUM].sort((a, b) => a.order - b.order);
@@ -6855,7 +6920,7 @@ function getAchievementProgress(ach) {
     return { current: Math.min(done, target), target };
   }
   if (req.type === 'drills') return { current: countDrillsMastered(), target: DRILL_LEVELS.length };
-  if (req.type === 'exam') return { current: isExamPassed() ? 1 : 0, target: 1 };
+  if (req.type === 'exam') return { current: Number(isWrittenPassed()) + Number(isPracticalPassed()), target: 2 };
   if (req.type === 'streak') {
     const days = appState.streak.current;
     return { current: Math.min(days, req.days), target: req.days };
@@ -6894,7 +6959,7 @@ function createDefaultState() {
     missionProgress: {},
     review: {},
     drills: {},
-    exam: { name: '', attempts: [] },
+    exam: { name: '', attempts: [], practicals: [] },
     achievements: [],
     streak: { current: 0, lastStudy: null },
     createdAt: new Date().toISOString()
@@ -6999,11 +7064,14 @@ function sanitizeState(raw) {
     s.drills[id] = { right: Math.min(count(d.right), count(d.total)), total: count(d.total), best: count(d.best), mastered: Boolean(d.mastered) };
   });
   const rawExam = src.exam && typeof src.exam === 'object' ? src.exam : {};
+  const examDate = a => typeof a.date === 'string' && !Number.isNaN(Date.parse(a.date)) ? a.date : new Date().toISOString();
   s.exam = {
+    practicals: (Array.isArray(rawExam.practicals) ? rawExam.practicals : []).filter(a => a && Number.isFinite(Number(a.solved)))
+      .map(a => ({ solved: count(a.solved), passed: Boolean(a.passed), date: examDate(a), timeSpent: count(a.timeSpent) })),
     name: typeof rawExam.name === 'string' ? rawExam.name.slice(0, 60) : '',
     attempts: (Array.isArray(rawExam.attempts) ? rawExam.attempts : []).filter(a => a && Number.isFinite(Number(a.score))).map(a => ({
       score: Math.max(0, Math.min(100, Math.round(Number(a.score)))), passed: Boolean(a.passed),
-      date: typeof a.date === 'string' && !Number.isNaN(Date.parse(a.date)) ? a.date : new Date().toISOString(), timeSpent: count(a.timeSpent)
+      date: examDate(a), timeSpent: count(a.timeSpent)
     }))
   };
 
@@ -7281,11 +7349,11 @@ function routeFor(pageId) {
   const detail = {
     'lesson-detail': ['lesson', currentLessonSlug], 'scenario-detail': ['scenario', currentScenarioId],
     'guide-detail': ['guide', currentGuideSlug], 'fixit-detail': ['fixit', currentFixitSlug],
-    lab: ['terminal', labSession?.mission.id]
+    lab: labSession?.mission.exam ? ['exam', ''] : ['terminal', labSession?.mission.id]
   }[pageId];
   if (EXTRA_PAGES[pageId]?.route) return EXTRA_PAGES[pageId].route();
   if (pageId === 'drill' && drillSession?.shared) return `#/drill/${drillSession.levelId}/${drillSession.seed}`;
-  if (detail) return detail[1] ? `#/${detail[0]}/${detail[1]}` : '#/dashboard';
+  if (detail) return detail[1] ? `#/${detail[0]}/${detail[1]}` : detail[0] === 'exam' ? '#/exam' : '#/dashboard';
   if (pageId === 'quiz' || pageId === 'quiz-results') return '#/quizzes';
   return `#/${pageId}`;
 }
@@ -8301,6 +8369,9 @@ function handleGlobalClick(event) {
     case 'opener-pick': pickOpener(target); break;
     case 'opener-bit': toggleOpenerBit(target); break;
     case 'exam-start': beginQuiz(buildExam()); break;
+    case 'practical-start': startPractical(); break;
+    case 'practical-open': openPracticalMachine(Number(target.dataset.index)); break;
+    case 'practical-check': checkPractical(); break;
     case 'certificate-print': window.print(); break;
     case 'workbench-bit': toggleWorkbenchBit(target.dataset.group, target.dataset.bit); break;
     case 'workbench-copy': copyText(computeWorkbench().command, computeWorkbench().command); break;

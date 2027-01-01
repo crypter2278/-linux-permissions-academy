@@ -18,7 +18,7 @@ To use it offline, download `index.html` and open it. Your progress stays in you
 
 ## The full course
 
-The [full course](https://crypter8.gumroad.com/l/Fwybud) has 11 lessons, 10 missions, a final exam, and a certificate of completion. It costs $19 once, with no subscription.
+The [full course](https://crypter8.gumroad.com/l/Fwybud) has 11 lessons, 12 missions, a hands-on final exam, and a certificate of completion. It costs $19 once, with no subscription.
 
 ## Found a mistake?
 
